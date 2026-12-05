@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollaBeauty | collabeauty.shop — عالم الأناقة المحتشمة والجمال الفاخر</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo (Arabic Luxury) & Playfair Display (Editorial Brand Accent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        sand: '#F2ECE1',
+                        espresso: '#1C1917',
+                        charcoal: '#292524',
+                        gold: '#C5A059',
+                        goldDark: '#A8843E',
+                        blush: '#EBD9D1',
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Luxury Polish */
+        body {
+            background-color: #FAF7F2;
+            color: #1C1917;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-brand {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .luxury-shadow {
+            box-shadow: 0 20px 40px -15px rgba(28, 25, 23, 0.08);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #DFBE7B 50%, #B38D44 100%);
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6CEC0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- ==================== 1. TOP URGENCY ANNOUNCEMENT BAR ==================== -->
+    <div class="bg-espresso text-cream text-xs sm:text-sm py-2.5 px-4 text-center relative z-50 border-b border-gold/20">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 sm:gap-4 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                توصيل مجاني لجميع المدن المغربية ابتداءً من <strong class="text-gold font-bold">300 درهم</strong>
+            </span>
+            <span class="hidden sm:inline text-white/30">|</span>
+            <span class="font-medium text-sand/90">الدفع نقداً عند الاستلام 🇲🇦 (24h - 48h)</span>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY GLASSMORPHISM HEADER ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-espresso/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Mobile Menu Button & Search -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full hover:bg-sand transition text-espresso" aria-label="القائمة">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <button onclick="toggleSearchModal()" class="p-2 rounded-full hover:bg-sand transition text-espresso flex items-center gap-2" aria-label="بحث">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                        <span class="hidden md:inline text-xs font-medium text-charcoal/70">ابحثي عن قطعة...</span>
+                    </button>
+                </div>
+
+                <!-- Brand Logo (Centered for Luxury Editorial Feel) -->
+                <a href="#" class="flex flex-col items-center group">
+                    <span class="font-brand text-2xl sm:text-3xl font-bold tracking-wider text-espresso group-hover:text-gold transition">
+                        collabeauty<span class="text-gold">.shop</span>
+                    </span>
+                    <span class="text-[10px] tracking-[0.25em] uppercase text-charcoal/60 -mt-1">Modest Luxury & Beauty</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-espresso">
+                    <a href="#products-section" onclick="filterProducts('all')" class="hover:text-gold transition">جديد الموسم</a>
+                    <a href="#products-section" onclick="filterProducts('abayas')" class="hover:text-gold transition">عبايات فاخرة</a>
+                    <a href="#products-section" onclick="filterProducts('hijabs')" class="hover:text-gold transition">حجابات وشالات</a>
+                    <a href="#products-section" onclick="filterProducts('sets')" class="hover:text-gold transition">أطقم محجبات</a>
+                    <a href="#products-section" onclick="filterProducts('beauty')" class="hover:text-gold transition">عناية وجمال</a>
+                    <a href="#bundles-section" class="text-goldDark font-bold flex items-center gap-1 hover:text-espresso transition">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+                        عروض الباندلز
+                    </a>
+                </nav>
+
+                <!-- Action Icons: Wishlist & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="showToast('تم حفظ القطعة في المفضلة ❤️')" class="relative p-2 rounded-full hover:bg-sand transition text-espresso hidden sm:flex" aria-label="المفضلة">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="wishlist-count" class="absolute top-1 right-1 w-4 h-4 bg-blush text-espresso text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <button onclick="openCartDrawer()" class="relative p-2.5 rounded-full bg-espresso text-cream hover:bg-gold transition flex items-center gap-2 shadow-sm" aria-label="سلة التسوق">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="hidden sm:inline text-xs font-bold">السلة</span>
+                        <span id="cart-badge" class="w-5 h-5 bg-gold text-espresso text-xs font-extrabold rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-down Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-espresso/10 px-4 py-4 space-y-3 shadow-xl">
+            <a href="#products-section" onclick="filterProducts('all'); toggleMobileMenu()" class="block py-2 text-sm font-bold border-b border-sand">✨ جميع التشكيلات</a>
+            <a href="#products-section" onclick="filterProducts('abayas'); toggleMobileMenu()" class="block py-2 text-sm font-semibold border-b border-sand">عبايات دبي والقفطان العصري</a>
+            <a href="#products-section" onclick="filterProducts('hijabs'); toggleMobileMenu()" class="block py-2 text-sm font-semibold border-b border-sand">حجابات حرير ومودال فاخر</a>
+            <a href="#products-section" onclick="filterProducts('sets'); toggleMobileMenu()" class="block py-2 text-sm font-semibold border-b border-sand">أطقم محجبات متكاملة</a>
+            <a href="#products-section" onclick="filterProducts('beauty'); toggleMobileMenu()" class="block py-2 text-sm font-semibold border-b border-sand">العناية بالبشرة والشعر (Collagen & Silk)</a>
+            <a href="#bundles-section" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl bg-gold/15 text-goldDark text-sm font-extrabold">🎁 باقات التوفير والباندلز (خصم حتى 35%)</a>
+        </div>
+    </header>
+
+    <!-- ==================== 3. EDITORIAL LUXURY HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-sand/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Hero Editorial Copy (Right Side in RTL) -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-right z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-gold/30 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        <span class="text-xs font-bold tracking-wide text-espresso">تشكيلة 2026 الحصرية للمرأة المغربية</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-espresso leading-[1.2]">
+                        أناقة محتشمة <br>
+                        <span class="text-gold italic font-serif font-normal">بلمسة عالمية</span> تليق بكِ
+                    </h1>
+
+                    <p class="text-charcoal/80 text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        اكتشفي أرقى تصاميم العبايات، شالات الحرير والمودال الفاخرة، ومستحضرات العناية والجمال المختارة بعناية في <strong class="font-brand text-espresso">collabeauty.shop</strong>. جودة استثنائية وتوصيل سريع لباب منزلك.
+                    </p>
+
+                    <!-- Dual High-Converting CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#products-section" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso text-cream font-bold text-sm sm:text-base hover:bg-gold hover:text-espresso transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                            <span>تسوقي التشكيلة الجديدة</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#bundles-section" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-espresso border border-espresso/20 font-bold text-sm sm:text-base hover:border-gold hover:bg-gold/10 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i data-lucide="gift" class="w-4 h-4 text-gold"></i>
+                            <span>اكتشفي عروض الباندلز</span>
+                        </a>
+                    </div>
+
+                    <!-- Micro-Trust Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-espresso">+14,500</p>
+                            <p class="text-xs text-charcoal/70">عميلة مغربية سعيدة</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-gold">4.9/5 ★</p>
+                            <p class="text-xs text-charcoal/70">تقييم الجودة والخامات</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-espresso">24h-48h</p>
+                            <p class="text-xs text-charcoal/70">توصيل سريع لكل المدن</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Editorial Visual Collage (Left Side in RTL) -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden luxury-shadow aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] bg-stone-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=85" 
+                            onerror="this.src='https://placehold.co/800x1000/EBD9D1/1C1917?text=CollaBeauty+Luxury+Modest+Wear'"
+                            alt="تشكيلة CollaBeauty الفاخرة للمحجبات" 
+                            class="w-full h-full object-cover object-center transform hover:scale-105 transition duration-700"
+                        >
+                        <!-- Subtle Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent"></div>
+                        
+                        <!-- Floating Editorial Badge -->
+                        <div class="absolute bottom-5 right-5 left-5 sm:left-auto sm:w-72 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-gold/20">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-goldDark">الأكثر مبيعاً هذا الأسبوع</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded-full">متوفر</span>
+                            </div>
+                            <p class="font-bold text-espresso text-sm">عباية "نور" الحريرية مع شال متناسق</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="font-extrabold text-espresso text-base">349 درهم <del class="text-xs text-charcoal/40 font-normal">490 درهم</del></span>
+                                <button onclick="quickAddById(1)" class="px-3 py-1.5 rounded-full bg-espresso text-cream text-xs font-bold hover:bg-gold hover:text-espresso transition">
+                                    أضيفي للسلة +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. MOROCCAN TRUST & CONVERSION BAR ==================== -->
+    <section class="bg-white border-y border-espresso/10 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-goldDark shrink-0">
+                        <i data-lucide="banknote" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-espresso">الدفع عند الاستلام</h3>
+                        <p class="text-xs text-charcoal/70">تأكدي من طلبيتك عاد خلصي</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-goldDark shrink-0">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-espresso">توصيل سريع لكل المغرب</h3>
+                        <p class="text-xs text-charcoal/70">مجاني ابتداءً من 300 درهم</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-goldDark shrink-0">
+                        <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-espresso">تبديل واسترجاع مرن</h3>
+                        <p class="text-xs text-charcoal/70">تبديل المقاس بكل سهولة</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-goldDark shrink-0">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-espresso">خامات عالمية فاخرة</h3>
+                        <p class="text-xs text-charcoal/70">أثواب مختارة بعناية فائقة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. DEDICATED HIGH-CONVERTING BUNDLES SECTION ==================== -->
+    <section id="bundles-section" class="py-14 sm:py-20 bg-gradient-to-b from-cream to-sand/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold/15 text-goldDark text-xs font-extrabold">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    وفّري حتى 35% مع باقات CollaBeauty
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-espresso">عروض الباندلز والتوفير الحصرية</h2>
+                <p class="text-sm sm:text-base text-charcoal/75">اختاري باقتك المتكاملة واستفيدي من تخفيض فوري + توصيل مجاني لباب الدار.</p>
+            </div>
+
+            <!-- Bundles Grid -->
+            <div id="bundles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Rendered dynamically via JS for seamless cart integration -->
+            </div>
+
+            <!-- Interactive Custom Bundle Builder Banner -->
+            <div class="mt-12 rounded-3xl bg-espresso text-cream p-6 sm:p-10 luxury-shadow relative overflow-hidden">
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold">صمّمي باقتك بنفسك • Mix & Match</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold">اختاري أي 3 قطع واحصلي على خصم فوري 15% + هدية!</h3>
+                        <p class="text-sm text-sand/80 leading-relaxed">
+                            أضيفي 3 منتجات أو أكثر إلى سلتك (شالات، عبايات، أو منتجات العناية بالبشرة) وسيتم تفعيل الخصم التلقائي + التوصيل المجاني مباشرة في السلة.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3">
+                        <a href="#products-section" class="px-7 py-4 rounded-full gold-gradient text-espresso font-extrabold text-sm text-center hover:opacity-95 transition shadow-lg">
+                            ابدئي تجميع باقتك الآن ✨
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE CATALOG & CATEGORY FILTER ==================== -->
+    <section id="products-section" class="py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header & Category Pills -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold text-goldDark uppercase tracking-wider">تشكيلة collabeauty.shop</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-espresso mt-1">اختياراتنا الفاخرة لكِ</h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="category-filters">
+                    <button onclick="filterProducts('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-espresso text-cream transition whitespace-nowrap">
+                        الكل
+                    </button>
+                    <button onclick="filterProducts('abayas')" data-cat="abayas" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso border border-espresso/15 hover:border-gold transition whitespace-nowrap">
+                        عبايات فاخرة
+                    </button>
+                    <button onclick="filterProducts('hijabs')" data-cat="hijabs" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso border border-espresso/15 hover:border-gold transition whitespace-nowrap">
+                        حجابات وشالات
+                    </button>
+                    <button onclick="filterProducts('sets')" data-cat="sets" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso border border-espresso/15 hover:border-gold transition whitespace-nowrap">
+                        أطقم محجبات
+                    </button>
+                    <button onclick="filterProducts('beauty')" data-cat="beauty" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso border border-espresso/15 hover:border-gold transition whitespace-nowrap">
+                        عناية وجمال ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products populated cleanly from JS array (Easy to replace with supplier catalog later) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. SOCIAL PROOF & MOROCCAN CUSTOMER REVIEWS ==================== -->
+    <section class="py-14 sm:py-20 bg-sand/60 border-t border-espresso/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold text-goldDark uppercase tracking-wider">آراء عميلاتنا في المغرب 🇲🇦</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-espresso mt-1">تجارب حقيقية مع CollaBeauty</h2>
+                <p class="text-sm text-charcoal/75 mt-2">أكثر من 14,500 سيدة مغربية يثقن في جودة خاماتنا وسرعة التوصيل.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-white p-6 rounded-3xl luxury-shadow border border-espresso/5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-gold gap-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> شراء مؤكد
+                        </span>
+                    </div>
+                    <p class="text-sm text-charcoal leading-relaxed">
+                        "والله العظيم الثوب ديال العباية خيال! طايح وبارد ومكيتكمش نهائياً. وصلاتني للدار البيضاء فـ 24 ساعة وخلصت حتى شفتها بعيني. شكراً collabeauty!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-sand">
+                        <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center font-bold text-espresso">س</div>
+                        <div>
+                            <p class="font-bold text-sm text-espresso">سلمى بناني</p>
+                            <p class="text-xs text-charcoal/60">الدار البيضاء • طلبت باقة الأناقة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-6 rounded-3xl luxury-shadow border border-espresso/5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-gold gap-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> شراء مؤكد
+                        </span>
+                    </div>
+                    <p class="text-sm text-charcoal leading-relaxed">
+                        "خديت الباندل ديال 4 شالات مودال + بوني الساتان لحماية الشعر، الجودة بحال الماركات العالمية والباكيجينغ راقي بزاف يصلح حتى كادو."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-sand">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center font-bold text-espresso">م</div>
+                        <div>
+                            <p class="font-bold text-sm text-espresso">مريم الإدريسي</p>
+                            <p class="text-xs text-charcoal/60">الرباط • طلبت باقة 4 شالات مودال</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-6 rounded-3xl luxury-shadow border border-espresso/5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-gold gap-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> شراء مؤكد
+                        </span>
+                    </div>
+                    <p class="text-sm text-charcoal leading-relaxed">
+                        "سيروم الكولاجين مع طقم المحجبات روعة! التعامل راقي فواتساب والتوصيل وصلني لمراكش في الوقت المحدد. أكيد ماشي آخر مرة نتقدا من عندكم."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-sand">
+                        <div class="w-10 h-10 rounded-full bg-sand flex items-center justify-center font-bold text-espresso">هـ</div>
+                        <div>
+                            <p class="font-bold text-sm text-espresso">هاجر التازي</p>
+                            <p class="text-xs text-charcoal/60">مراكش • طلبت طقم كريب + عناية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. LUXURY FOOTER ==================== -->
+    <footer class="bg-espresso text-cream pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <a href="#" class="inline-block">
+                        <span class="font-brand text-2xl sm:text-3xl font-bold tracking-wider text-cream">
+                            collabeauty<span class="text-gold">.shop</span>
+                        </span>
+                    </a>
+                    <p class="text-xs sm:text-sm text-sand/70 leading-relaxed">
+                        وجهتك الأولى للأزياء المحتشمة الفاخرة، الحجابات الحريرية، ومستحضرات الجمال والعناية بالمرأة في المغرب.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-espresso flex items-center justify-center transition" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-espresso flex items-center justify-center transition" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-espresso flex items-center justify-center transition" aria-label="WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-gold text-sm mb-4">الأقسام الرئيسية</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-sand/80">
+                        <li><a href="#products-section" onclick="filterProducts('abayas')" class="hover:text-gold transition">عبايات فاخرة</a></li>
+                        <li><a href="#products-section" onclick="filterProducts('hijabs')" class="hover:text-gold transition">شالات وحجابات حرير</a></li>
+                        <li><a href="#products-section" onclick="filterProducts('sets')" class="hover:text-gold transition">أطقم محجبات عصرية</a></li>
+                        <li><a href="#products-section" onclick="filterProducts('beauty')" class="hover:text-gold transition">العناية والجمال (Collagen)</a></li>
+                        <li><a href="#bundles-section" class="hover:text-gold transition">باقات التوفير والباندلز</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="font-bold text-gold text-sm mb-4">خدمة الزبناء</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-sand/80">
+                        <li><a href="#bundles-section" class="hover:text-gold transition">سياسة التوصيل (24h-48h)</a></li>
+                        <li><a href="#bundles-section" class="hover:text-gold transition">التبديل والاسترجاع</a></li>
+                        <li><a href="#bundles-section" class="hover:text-gold transition">دليل المقاسات</a></li>
+                        <li><a href="#bundles-section" class="hover:text-gold transition">تتبع طلبيتك</a></li>
+                    </ul>
+                </div>
+
+                <!-- VIP Newsletter -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-gold text-sm">انضمي لنادي CollaBeauty VIP</h4>
+                    <p class="text-xs text-sand/70">احصلي على كود خصم 10% على أول طلبية + إشعارات حصرية بالتشكيلات الجديدة.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" required placeholder="بريدك الإلكتروني..." class="w-full px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-xs text-cream placeholder:text-sand/40 focus:outline-none focus:border-gold">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-gold text-espresso font-bold text-xs hover:bg-white transition shrink-0">
+                            اشتراك
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand/60">
+                <p>© 2026 collabeauty.shop — جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">🇲🇦 الدفع نقداً عند الاستلام (COD)</span>
+                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">جودة مضمونة 100%</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 9. SLIDE-OUT CART & MOROCCAN COD CHECKOUT DRAWER ==================== -->
+    <div id="cart-overlay" onclick="closeCartDrawer()" class="fixed inset-0 bg-espresso/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full sm:w-[460px] bg-cream z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 bg-white border-b border-espresso/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-goldDark"></i>
+                <h3 class="font-extrabold text-lg text-espresso">سلة مشترياتك</h3>
+                <span id="drawer-count" class="px-2.5 py-0.5 rounded-full bg-sand text-xs font-bold text-espresso">0 قطع</span>
+            </div>
+            <button onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-sand transition text-espresso" aria-label="إغلاق">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar (Psychological CRO Trigger) -->
+        <div class="px-5 py-3 bg-sand/80 border-b border-espresso/10">
+            <p id="shipping-msg" class="text-xs font-bold text-espresso mb-2 text-center">
+                أضيفي منتجات بقيمة <span class="text-goldDark">300 درهم</span> للحصول على توصيل مجاني!
+            </p>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div id="shipping-bar" class="h-full gold-gradient transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Drawer Body (Scrollable Cart Items + Quick COD Checkout Form) -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            
+            <!-- Empty Cart State -->
+            <div id="empty-cart-state" class="text-center py-12 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-sand mx-auto flex items-center justify-center text-goldDark">
+                    <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-bold text-espresso">سلتك فارغة حالياً</h4>
+                <p class="text-xs text-charcoal/70 max-w-xs mx-auto">اكتشفي تشكيلتنا من العبايات الفاخرة، الشالات، وعروض الباندلز الموفرة.</p>
+                <button onclick="closeCartDrawer()" class="px-6 py-2.5 rounded-full bg-espresso text-cream text-xs font-bold hover:bg-gold hover:text-espresso transition">
+                    تصفحي المنتجات
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="space-y-3 hidden"></div>
+
+            <!-- Moroccan Quick COD Checkout Form (Appears when cart has items) -->
+            <div id="cod-checkout-section" class="hidden bg-white p-5 rounded-3xl border border-gold/30 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-sand pb-3">
+                    <h4 class="font-extrabold text-sm text-espresso flex items-center gap-2">
+                        <i data-lucide="truck" class="w-4 h-4 text-goldDark"></i>
+                        معلومات التوصيل (الدفع عند الاستلام)
+                    </h4>
+                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">طلب سريع 🇲🇦</span>
+                </div>
+
+                <form id="cod-order-form" onsubmit="submitCodOrder(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1">الاسم الكامل *</label>
+                        <input type="text" id="cust-name" required placeholder="مثال: سلمى العلوي" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1">رقم الهاتف (واتساب) *</label>
+                        <input type="tel" id="cust-phone" required placeholder="06 XX XX XX XX" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-espresso/15 text-sm text-right focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1">المدينة *</label>
+                        <select id="cust-city" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-gold">
+                            <option value="">اختاري مدينتك...</option>
+                            <option value="الدار البيضاء">الدار البيضاء (Casablanca)</option>
+                            <option value="الرباط">الرباط (Rabat)</option>
+                            <option value="مراكش">مراكش (Marrakech)</option>
+                            <option value="طنجة">طنجة (Tanger)</option>
+                            <option value="فاس">فاس (Fès)</option>
+                            <option value="أكادير">أكادير (Agadir)</option>
+                            <option value="مكناس">مكناس (Meknès)</option>
+                            <option value="وجدة">وجدة (Oujda)</option>
+                            <option value="القنيطرة">القنيطرة (Kénitra)</option>
+                            <option value="تطوان">تطوان (Tétouan)</option>
+                            <option value="مدينة أخرى">مدينة مغربية أخرى</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1">العنوان الكامل *</label>
+                        <input type="text" id="cust-address" required placeholder="الحي، الشارع، رقم المنزل..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-gold">
+                    </div>
+
+                    <!-- Order Price Breakdown -->
+                    <div class="pt-3 border-t border-sand space-y-1.5 text-xs">
+                        <div class="flex justify-between text-charcoal/80">
+                            <span>المجموع الفرعي:</span>
+                            <span id="summary-subtotal" class="font-bold">0 درهم</span>
+                        </div>
+                        <div id="bundle-discount-row" class="hidden justify-between text-emerald-700 font-bold">
+                            <span>خصم تجميع 3 قطع (15%):</span>
+                            <span id="summary-discount">-0 درهم</span>
+                        </div>
+                        <div class="flex justify-between text-charcoal/80">
+                            <span>مصاريف التوصيل:</span>
+                            <span id="summary-shipping" class="font-bold">35 درهم</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-espresso pt-2 border-t border-sand">
+                            <span>المجموع عند الاستلام:</span>
+                            <span id="summary-total" class="text-goldDark">0 درهم</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-full gold-gradient text-espresso font-extrabold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2 mt-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        <span>تأكيد الطلب الآن — الدفع عند الاستلام</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== 10. QUICK VIEW & PRODUCT CUSTOMIZER MODAL ==================== -->
+    <div id="product-modal" class="fixed inset-0 bg-espresso/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gold/20 relative animate-fadeIn">
+            <button onclick="closeProductModal()" class="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-gold transition shadow">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 11. ORDER CONFIRMATION MODAL ==================== -->
+    <div id="order-success-modal" class="fixed inset-0 bg-espresso/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border border-gold/30 space-y-5">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs font-bold text-goldDark uppercase tracking-wider">collabeauty.shop</span>
+                <h3 class="text-2xl font-extrabold text-espresso">تم استلام طلبيتك بنجاح! 🎉</h3>
+                <p id="success-details" class="text-sm text-charcoal/80 leading-relaxed">
+                    شكراً لثقتك بنا! سيتصل بك فريقنا لتأكيد الطلب وإرساله في أسرع وقت.
+                </p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sand/70 text-xs text-espresso font-semibold">
+                رقم الطلب المرجعي: <span id="order-ref" class="font-brand font-bold text-goldDark">#CB-8492</span>
+            </div>
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 rounded-full bg-espresso text-cream font-bold text-sm hover:bg-gold hover:text-espresso transition">
+                مواصلة التسوق في المتجر
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 12. SEARCH MODAL ==================== -->
+    <div id="search-modal" class="fixed inset-0 bg-espresso/60 backdrop-blur-xs z-50 hidden items-start justify-center pt-20 p-4">
+        <div class="bg-cream rounded-3xl max-w-xl w-full p-5 shadow-2xl border border-gold/20 space-y-4">
+            <div class="flex items-center gap-3 border-b border-espresso/15 pb-3">
+                <i data-lucide="search" class="w-5 h-5 text-goldDark"></i>
+                <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="ابحثي عن عباية، شال حرير، كولاجين، باقة..." class="w-full bg-transparent text-sm font-semibold focus:outline-none">
+                <button onclick="toggleSearchModal()" class="p-1.5 rounded-full hover:bg-sand">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="search-results" class="max-h-72 overflow-y-auto space-y-2">
+                <p class="text-xs text-charcoal/60 text-center py-4">اكتبي اسم المنتج للبحث الفوري...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 13. TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-espresso text-cream px-5 py-3.5 rounded-2xl shadow-2xl border border-gold/30 flex items-center gap-3 text-xs sm:text-sm font-bold">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+        <span id="toast-message">تمت الإضافة للسلة!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT STOREFRONT ENGINE ==================== -->
+    <script>
+        /**
+         * =========================================================================
+         * 1. MODULAR PRODUCT & BUNDLE CATALOG (EASY TO UPDATE WITH YOUR SUPPLIER)
+         * =========================================================================
+         * يمكنك تعديل الأسماء، الصور، والأثمنة هنا بكل سهولة عند إضافة منتجات المورد.
+         */
+        const CATALOG = [
+            {
+                id: 1,
+                name: 'عباية "نور" الحريرية الفاخرة',
+                category: 'abayas',
+                categoryLabel: 'عبايات فاخرة',
+                price: 349,
+                oldPrice: 490,
+                badge: 'الأكثر مبيعاً',
+                stockLeft: 4,
+                image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80',
+                colors: ['بيج رملي', 'أسود ملكي', 'بني شوكولا'],
+                sizes: ['S', 'M', 'L', 'XL'],
+                description: 'عباية بقصة انسيابية راقية مصنوعة من كريب الحرير الكوري الفاخر، مرفقة بشال متناسق.'
+            },
+            {
+                id: 2,
+                name: 'باقة 4 شالات مودال ناعمة (Modal Hijabs)',
+                category: 'hijabs',
+                categoryLabel: 'حجابات وشالات',
+                price: 249,
+                oldPrice: 360,
+                badge: 'وفّري 111 درهم',
+                stockLeft: 6,
+                image: 'https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=700&q=80',
+                colors: ['ألوان ترابية دافئة', 'ألوان باستيل ناعمة'],
+                sizes: ['مقاس موحد 200x75cm'],
+                description: 'مجموعة من 4 شالات مودال طبيعية 100% خفيفة ومريحة طوال اليوم ولا تنزلق.'
+            },
+            {
+                id: 3,
+                name: 'طقم محجبات كريب من قطعتين "سلطانة"',
+                category: 'sets',
+                categoryLabel: 'أطقم محجبات',
+                price: 389,
+                oldPrice: 520,
+                badge: 'تشكيلة 2026',
+                stockLeft: 3,
+                image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80',
+                colors: ['كريمي', 'زيتي فاخر', 'موكا'],
+                sizes: ['S', 'M', 'L', 'XL'],
+                description: 'طقم عملي وأنيق مكون من تونيك طويل وبنطلون واسع بقصة مريحة تناسب العمل والمناسبات.'
+            },
+            {
+                id: 4,
+                name: 'مجموعة الكولاجين وإشراقة البشرة (Glow Kit)',
+                category: 'beauty',
+                categoryLabel: 'عناية وجمال',
+                price: 229,
+                oldPrice: 320,
+                badge: 'عناية فائقة',
+                stockLeft: 8,
+                image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80',
+                colors: ['تركيبة الكولاجين النقي'],
+                sizes: ['عبوة كاملة 30 يوم'],
+                description: 'سيروم الكولاجين المركز مع كريم الترطيب العميق لنضارة البشرة وحمايتها من الجفاف.'
+            },
+            {
+                id: 5,
+                name: 'طقم بوني الساتان الحريري + ربطات شعر',
+                category: 'beauty',
+                categoryLabel: 'عناية وجمال',
+                price: 139,
+                oldPrice: 199,
+                badge: 'أساسي للمحجبات',
+                stockLeft: 5,
+                image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80',
+                colors: ['ذهبي شامبانيا', 'وردي ناعم', 'أسود'],
+                sizes: ['مقاس مريح قابل للتعديل'],
+                description: 'يحمي شعرك تحت الحجاب وأثناء النوم من التقصف والهيشان بفضل الساتان الحريري الناعم.'
+            },
+            {
+                id: 6,
+                name: 'عباية دبي مطرزة يدوياً "ليالي"',
+                category: 'abayas',
+                categoryLabel: 'عبايات فاخرة',
+                price: 449,
+                oldPrice: 620,
+                badge: 'إصدار محدود',
+                stockLeft: 2,
+                image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80',
+                colors: ['أسود بتطريز ذهبي', 'بيج لؤلؤي'],
+                sizes: ['S', 'M', 'L', 'XL'],
+                description: 'تصميم خليجي فاخر بتطريز يدوي دقيق على الأكمام، مثالية للسهرات والأعياد.'
+            },
+            {
+                id: 7,
+                name: 'شال حرير شيفون فرنسي فاخر',
+                category: 'hijabs',
+                categoryLabel: 'حجابات وشالات',
+                price: 119,
+                oldPrice: 170,
+                badge: 'جديد',
+                stockLeft: 9,
+                image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80',
+                colors: ['رملي', 'أبيض عاجي', 'بني فاتح'],
+                sizes: ['190x70cm'],
+                description: 'شال شيفون حريري بلمعة خفيفة راقية وثبات ممتاز لإطلالاتك الرسمية.'
+            },
+            {
+                id: 8,
+                name: 'طقم صلاة واستقبال فاخر مع سجادة مبطنة',
+                category: 'sets',
+                categoryLabel: 'أطقم محجبات',
+                price: 279,
+                oldPrice: 380,
+                badge: 'هدية مثالية',
+                stockLeft: 5,
+                image: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80',
+                colors: ['وردي ترابي', 'كريمي مزخرف'],
+                sizes: ['مقاس موحد فضفاض'],
+                description: 'ثوب صلاة قطني بارد مرفق بسجادة مبطنة فاخرة وحقيبة أنيقة.'
+            }
+        ];
+
+        const BUNDLES = [
+            {
+                id: 101,
+                title: 'باقة الأناقة الملكية المتكاملة',
+                subtitle: 'عباية نور الحريرية + شال شيفون + بوني ساتان',
+                price: 449,
+                oldPrice: 650,
+                savings: 201,
+                tag: 'الأكثر طلباً في المغرب 🔥',
+                image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80',
+                items: ['عباية حريرية فاخرة', 'شال حرير متناسق', 'بوني ساتان لحماية الشعر', 'توصيل مجاني لباب الدار']
+            },
+            {
+                id: 102,
+                title: 'باقة التوفير: 5 شالات مودال + هدية',
+                subtitle: 'اختاري 5 ألوان أساسية + طقم دبابيس مغناطيسية مجاناً',
+                price: 299,
+                oldPrice: 450,
+                savings: 151,
+                tag: 'وفّري 34%',
+                image: 'https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=700&q=80',
+                items: ['5 شالات مودال أصلية 100%', 'علبة دبابيس مغناطيسية لا تثقب الحجاب', 'تغليف هدايا فاخر', 'توصيل مجاني']
+            },
+            {
+                id: 103,
+                title: 'باقة الجمال والأنوثة (Beauty & Silk)',
+                subtitle: 'مجموعة الكولاجين + طقم بوني الساتان + شال حرير',
+                price: 359,
+                oldPrice: 510,
+                savings: 151,
+                tag: 'عناية متكاملة ✨',
+                image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80',
+                items: ['سيروم وكريم الكولاجين', 'طقم الساتان للعناية بالشعر', 'شال حريري ناعم', 'توصيل مجاني']
+            }
+        ];
+
+        // State Management
+        let cart = [];
+        let wishlistCount = 0;
+        const FREE_SHIPPING_THRESHOLD = 300;
+        const SHIPPING_COST = 35;
+
+        // Initialize Storefront
+        window.onload = function() {
+            renderBundles();
+            renderProducts('all');
+            lucide.createIcons();
+            updateCartUI();
+        };
+
+        // Render Curated Bundles
+        function renderBundles() {
+            const container = document.getElementById('bundles-grid');
+            container.innerHTML = BUNDLES.map(bundle => `
+                <div class="bg-white rounded-3xl overflow-hidden luxury-shadow border border-gold/25 flex flex-col justify-between group hover:-translate-y-1 transition duration-300">
+                    <div>
+                        <div class="relative aspect-[16/10] overflow-hidden bg-sand">
+                            <img src="${bundle.image}" onerror="this.src='https://placehold.co/600x400/EBD9D1/1C1917?text=CollaBeauty+Bundle'" alt="${bundle.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-espresso text-gold text-xs font-extrabold shadow">
+                                ${bundle.tag}
+                            </span>
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold shadow">
+                                توفير ${bundle.savings} درهم
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="font-extrabold text-lg text-espresso">${bundle.title}</h3>
+                            <p class="text-xs text-charcoal/75">${bundle.subtitle}</p>
+                            <ul class="space-y-1.5 pt-2 border-t border-sand">
+                                ${bundle.items.map(item => `
+                                    <li class="text-xs text-charcoal flex items-center gap-2">
+                                        <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex items-baseline justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-extrabold text-espresso">${bundle.price} درهم</span>
+                                <del class="text-xs text-charcoal/45 mr-1.5">${bundle.oldPrice} درهم</del>
+                            </div>
+                            <span class="text-[11px] font-bold text-emerald-700">توصيل مجاني ✓</span>
+                        </div>
+                        <button onclick="addBundleToCart(${bundle.id})" class="w-full py-3.5 rounded-full bg-espresso text-cream font-bold text-xs sm:text-sm hover:bg-gold hover:text-espresso transition flex items-center justify-center gap-2 shadow">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>أضيفي الباقة للسلة الآن</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Render Product Catalog
+        function renderProducts(category) {
+            const grid = document.getElementById('products-grid');
+            const filtered = category === 'all' ? CATALOG : CATALOG.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => {
+                const discountPercent = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                return `
+                <div class="bg-white rounded-3xl overflow-hidden luxury-shadow border border-espresso/5 flex flex-col justify-between group">
+                    <div>
+                        <!-- Product Image Container -->
+                        <div class="relative aspect-[3/4] overflow-hidden bg-sand">
+                            <img 
+                                src="${product.image}" 
+                                onerror="this.src='https://placehold.co/500x650/FAF7F2/1C1917?text=CollaBeauty'"
+                                alt="${product.name}" 
+                                onclick="openProductModal(${product.id})"
+                                class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition duration-500"
+                            >
+                            <!-- Discount & Status Badges -->
+                            <div class="absolute top-3 right-3 flex flex-col gap-1.5">
+                                <span class="px-2.5 py-1 rounded-full bg-espresso text-cream text-[11px] font-bold">
+                                    -${discountPercent}%
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/90 text-espresso text-[10px] font-bold shadow-xs">
+                                    ${product.badge}
+                                </span>
+                            </div>
+
+                            <!-- Wishlist Heart Button -->
+                            <button onclick="toggleWishlist(this)" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/90 text-espresso hover:text-rose-600 flex items-center justify-center shadow transition" aria-label="أضيفي للمفضلة">
+                                <i data-lucide="heart" class="w-4 h-4"></i>
+                            </button>
+
+                            <!-- Quick View Bar -->
+                            <button onclick="openProductModal(${product.id})" class="absolute bottom-3 inset-x-3 py-2.5 rounded-xl bg-white/95 backdrop-blur-xs text-espresso font-bold text-xs opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 shadow">
+                                اختيار المقاس واللون
+                            </button>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="p-4 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-semibold text-goldDark">${product.categoryLabel}</span>
+                                <span class="text-[10px] font-bold text-amber-700 animate-pulse-slow">
+                                    باقي ${product.stockLeft} قطع فقط!
+                                </span>
+                            </div>
+                            <h3 onclick="openProductModal(${product.id})" class="font-bold text-sm sm:text-base text-espresso hover:text-goldDark cursor-pointer line-clamp-1">
+                                ${product.name}
+                            </h3>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-lg font-extrabold text-espresso">${product.price} درهم</span>
+                                <del class="text-xs text-charcoal/45">${product.oldPrice} درهم</del>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Add CTA -->
+                    <div class="p-4 pt-0">
+                        <button onclick="quickAddById(${product.id})" class="w-full py-3 rounded-full bg-sand hover:bg-espresso text-espresso hover:text-cream font-bold text-xs transition flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>أضيفي للسلة</span>
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+            lucide.createIcons();
+        }
+
+        // Category Filter Handler
+        function filterProducts(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-white', 'text-espresso', 'border', 'border-espresso/15');
+                    btn.classList.add('bg-espresso', 'text-cream');
+                } else {
+                    btn.classList.add('bg-white', 'text-espresso', 'border', 'border-espresso/15');
+                    btn.classList.remove('bg-espresso', 'text-cream');
+                }
+            });
+            renderProducts(cat);
+        }
+
+        // Product Quick View / Customizer Modal
+        function openProductModal(id) {
+            const product = CATALOG.find(p => p.id === id);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="aspect-square md:aspect-auto bg-sand">
+                    <img src="${product.image}" onerror="this.src='https://placehold.co/600x600/FAF7F2/1C1917?text=CollaBeauty'" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="px-3 py-1 rounded-full bg-gold/15 text-goldDark text-xs font-bold">${product.categoryLabel}</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-espresso">${product.name}</h3>
+                        <div class="flex items-baseline gap-2.5">
+                            <span class="text-2xl font-extrabold text-espresso">${product.price} درهم</span>
+                            <del class="text-sm text-charcoal/45">${product.oldPrice} درهم</del>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">${product.description}</p>
+
+                        <!-- Color Selector -->
+                        <div class="pt-2">
+                            <label class="block text-xs font-bold text-espresso mb-1.5">اختاري اللون:</label>
+                            <select id="modal-color" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs font-bold">
+                                ${product.colors.map(c => `<option value="${c}">${c}</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <!-- Size Selector -->
+                        <div>
+                            <label class="block text-xs font-bold text-espresso mb-1.5">اختاري المقاس:</label>
+                            <select id="modal-size" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs font-bold">
+                                ${product.sizes.map(s => `<option value="${s}">${s}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="addCustomizedProduct(${product.id})" class="w-full py-3.5 rounded-full gold-gradient text-espresso font-extrabold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>أضيفي للسلة — ${product.price} درهم</span>
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Add Item Functions
+        function quickAddById(id) {
+            const product = CATALOG.find(p => p.id === id);
+            if (!product) return;
+            addItemToCart({
+                key: `${product.id}-${product.colors[0]}-${product.sizes[0]}`,
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                variant: `${product.colors[0]} • ${product.sizes[0]}`,
+                qty: 1
+            });
+        }
+
+        function addCustomizedProduct(id) {
+            const product = CATALOG.find(p => p.id === id);
+            const color = document.getElementById('modal-color').value;
+            const size = document.getElementById('modal-size').value;
+            closeProductModal();
+            addItemToCart({
+                key: `${product.id}-${color}-${size}`,
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                variant: `${color} • ${size}`,
+                qty: 1
+            });
+        }
+
+        function addBundleToCart(bundleId) {
+            const bundle = BUNDLES.find(b => b.id === bundleId);
+            if (!bundle) return;
+            addItemToCart({
+                key: `bundle-${bundle.id}`,
+                id: bundle.id,
+                name: bundle.title,
+                price: bundle.price,
+                image: bundle.image,
+                variant: 'باقة توفير متكاملة 🎁',
+                qty: 1
+            });
+        }
+
+        function addItemToCart(newItem) {
+            const existing = cart.find(item => item.key === newItem.key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push(newItem);
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${newItem.name}" إلى سلتك ✨`);
+            openCartDrawer();
+        }
+
+        function changeQty(key, delta) {
+            const index = cart.findIndex(i => i.key === key);
+            if (index === -1) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Update Cart & Psychological Free Shipping / Bundle Progress
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Auto 15% Bundle Discount when 3 or more items are in cart
+            const qualifiesBundleDiscount = totalItems >= 3;
+            const discountAmount = qualifiesBundleDiscount ? Math.round(subtotal * 0.15) : 0;
+            const afterDiscount = subtotal - discountAmount;
+
+            // Free shipping logic (>= 300 MAD)
+            const isFreeShipping = afterDiscount >= FREE_SHIPPING_THRESHOLD || afterDiscount === 0;
+            const shippingFee = afterDiscount === 0 ? 0 : (isFreeShipping ? 0 : SHIPPING_COST);
+            const finalTotal = afterDiscount + shippingFee;
+
+            // Badges
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('drawer-count').textContent = `${totalItems} قطع`;
+
+            // Progress Bar
+            const progressPercent = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+            document.getElementById('shipping-bar').style.width = `${progressPercent}%`;
+            const shippingMsg = document.getElementById('shipping-msg');
+            if (afterDiscount >= FREE_SHIPPING_THRESHOLD) {
+                shippingMsg.innerHTML = `🎉 مبروك! حصلتِ على <span class="text-emerald-700 font-extrabold">توصيل مجاني</span> لجميع المدن المغربية!`;
+            } else {
+                const remaining = FREE_SHIPPING_THRESHOLD - afterDiscount;
+                shippingMsg.innerHTML = `أضيفي منتجات بقيمة <span class="text-goldDark font-extrabold">${remaining} درهم</span> للحصول على توصيل مجاني!`;
+            }
+
+            // Toggle Empty vs Filled State
+            const emptyState = document.getElementById('empty-cart-state');
+            const itemsContainer = document.getElementById('cart-items-container');
+            const checkoutSection = document.getElementById('cod-checkout-section');
+
+            if (cart.length === 0) {
+                emptyState.classList.remove('hidden');
+                itemsContainer.classList.add('hidden');
+                checkoutSection.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                itemsContainer.classList.remove('hidden');
+                checkoutSection.classList.remove('hidden');
+
+                itemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3.5 bg-white p-3 rounded-2xl border border-espresso/10">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/FAF7F2/1C1917?text=CB'" class="w-16 h-20 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h5 class="font-bold text-xs sm:text-sm text-espresso truncate">${item.name}</h5>
+                            <p class="text-[11px] text-charcoal/60 mt-0.5">${item.variant}</p>
+                            <p class="font-extrabold text-xs sm:text-sm text-goldDark mt-1">${item.price * item.qty} درهم</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-cream rounded-full px-2 py-1 border border-espresso/10">
+                            <button onclick="changeQty('${item.key}', -1)" class="w-6 h-6 rounded-full hover:bg-sand flex items-center justify-center font-bold text-xs">-</button>
+                            <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.key}', 1)" class="w-6 h-6 rounded-full hover:bg-sand flex items-center justify-center font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Update Totals in Checkout Form
+            document.getElementById('summary-subtotal').textContent = `${subtotal} درهم`;
+            const discountRow = document.getElementById('bundle-discount-row');
+            if (qualifiesBundleDiscount) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('summary-discount').textContent = `-${discountAmount} درهم`;
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+
+            document.getElementById('summary-shipping').textContent = shippingFee === 0 ? 'مجاني 🎁' : `${shippingFee} درهم`;
+            document.getElementById('summary-total').textContent = `${finalTotal} درهم`;
+        }
+
+        // Submit Moroccan COD Order
+        function submitCodOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            const city = document.getElementById('cust-city').value;
+            const totalText = document.getElementById('summary-total').textContent;
+
+            const randomRef = '#CB-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('order-ref').textContent = randomRef;
+            document.getElementById('success-details').innerHTML = `
+                شكراً لكِ <strong>${name}</strong>! تم تسجيل طلبيتك بنجاح للتوصيل إلى مدينة <strong>${city}</strong>.<br>
+                المبلغ المطلوب عند الاستلام: <strong class="text-goldDark">${totalText}</strong>.
+            `;
+
+            // Reset Cart
+            cart = [];
+            updateCartUI();
+            closeCartDrawer();
+            document.getElementById('cod-order-form').reset();
+
+            // Show Success Modal
+            const successModal = document.getElementById('order-success-modal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+        }
+
+        function closeSuccessModal() {
+            const successModal = document.getElementById('order-success-modal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // Drawer & Navigation Helpers
+        function openCartDrawer() {
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('-translate-x-full');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-overlay').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('-translate-x-full');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Search Modal Logic
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleSearch(query) {
+            const resultsContainer = document.getElementById('search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                resultsContainer.innerHTML = `<p class="text-xs text-charcoal/60 text-center py-4">اكتبي اسم المنتج للبحث الفوري...</p>`;
+                return;
+            }
+            const matches = CATALOG.filter(p => p.name.toLowerCase().includes(q) || p.categoryLabel.includes(q));
+            if (matches.length === 0) {
+                resultsContainer.innerHTML = `<p class="text-xs text-charcoal/60 text-center py-4">لا توجد نتائج مطابقة لـ "${query}"</p>`;
+                return;
+            }
+            resultsContainer.innerHTML = matches.map(p => `
+                <div onclick="toggleSearchModal(); openProductModal(${p.id})" class="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-sand cursor-pointer transition">
+                    <img src="${p.image}" class="w-12 h-14 rounded-xl object-cover">
+                    <div class="flex-1">
+                        <p class="font-bold text-xs text-espresso">${p.name}</p>
+                        <p class="text-xs font-extrabold text-goldDark">${p.price} درهم</p>
+                    </div>
+                    <span class="text-xs font-bold text-espresso">عرض ←</span>
+                </div>
+            `).join('');
+        }
+
+        // Wishlist & Toast Helpers
+        function toggleWishlist(btn) {
+            btn.classList.toggle('text-rose-600');
+            wishlistCount += btn.classList.contains('text-rose-600') ? 1 : -1;
+            document.getElementById('wishlist-count').textContent = Math.max(0, wishlistCount);
+            showToast(btn.classList.contains('text-rose-600') ? 'تمت إضافة القطعة للمفضلة ❤️' : 'تمت الإزالة من المفضلة');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('تم اشتراكك بنجاح! كود الخصم: COLLA10 🎁');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
